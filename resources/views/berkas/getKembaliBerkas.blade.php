@@ -21,7 +21,7 @@
                             <button class="btn btn-xs btn-primary text-light btn-kembali-berkas"
                                 berkas_id="{{ $berkas_id }}" proses_id="{{ $d->id }}" type="button">Petugas
                                 Terdahulu</button>
-                            <button id="btn_kembali_berkas_petugas" class="btn btn-xs btn-primary text-light"
+                            <button class="btn btn-xs btn-primary text-light btn_kembali_berkas_petugas"
                                 data-target="#modal_kembali_berkas_petugas" data-toggle="modal"
                                 berkas_id="{{ $berkas_id }}" proses_id="{{ $d->id }}" type="button">Pilih
                                 Petugas</button>

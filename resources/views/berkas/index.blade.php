@@ -306,7 +306,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header bg-primary">
-                        <h5 class="modal-title" id="exampleModalLabel">Lanjut Berkas</h5>
+                        <h5 class="modal-title" id="exampleModalLabel">Kembali Berkas</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -329,10 +329,10 @@
 
                     </div>
                     <div class="modal-footer">
-                        <input type="hidden" name="berkas_id" id="berkas_id_lanjut_petugas">
-                        <input type="hidden" name="proses_id" id="proses_id_lanjut_petugas">
+                        <input type="hidden" name="berkas_id" id="berkas_id_kembali_petugas">
+                        <input type="hidden" name="proses_id" id="proses_id_kembali_petugas">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary" id="btn_kembali_berkas_petugas">Lanjut</button>
+                        <button type="submit" class="btn btn-primary" id="btn_kembali_berkas_petugas">Kembali</button>
                     </div>
                 </div>
             </div>
@@ -354,6 +354,12 @@
         });
 
         $(document).ready(function() {
+
+            $('body').on('hidden.bs.modal', function() {
+                if ($('.modal.show').length > 0) {
+                    $('body').addClass('modal-open');
+                }
+            });
 
 
             $('#table_berkas').DataTable({
@@ -954,19 +960,22 @@
 
             });
 
-            var dt_proses_kembali = ['Korsub (Penunjukan ST)', 'Pelaksana', 'Kasi', 'Petugas Ukur',
+            var dt_proses_kembali = ['proses', 'Pelaksana (Entry)', 'Korsub (Penunjukan ST)', 'Pelaksana', 'Kasi',
+                'Petugas Ukur',
                 'Pelaksana', 'Pemetaan', 'Pelaksana', 'Korsub', 'Pelaksana', 'Kasi', 'Pelaksana', 'Selesai'
             ];
 
-            $(document).on('click', '#btn_kembali_berkas_petugas', function() {
+            $(document).on('click', '.btn_kembali_berkas_petugas', function() {
 
                 var berkas_id = $(this).attr('berkas_id');
                 var proses_id = $(this).attr('proses_id');
+                console.log(proses_id);
+
                 var proses_selanjutnya = dt_proses_kembali[proses_id];
 
 
-                $('#berkas_id_lanjut_petugas').val(berkas_id);
-                $('#proses_id_lanjut_petugas').val(proses_id);
+                $('#berkas_id_kembali_petugas').val(berkas_id);
+                $('#proses_id_kembali_petugas').val(proses_id);
 
                 if (proses_id == 5 || proses_id == 7) {
                     if (proses_id == 7) {
@@ -984,7 +993,7 @@
                     }
                     $('#list_petugas_kembali').html('');
                     $('#button_table_tambah_pegawai_kembali').html(
-                        '<button class="btn btn-sm btn-success float-right" type="button" id="button_tambah_pegawai">+</button>'
+                        '<button class="btn btn-sm btn-success float-right" type="button" id="button_tambah_pegawai_kembali">+</button>'
                     );
                 } else {
                     $('#table_kembali_berkas_petugas').html(
@@ -994,6 +1003,95 @@
                     $('#button_table_tambah_pegawai_kembali').html('');
                 }
 
+
+            });
+
+            var count_petugas_berkas_kembali = 1;
+            $(document).on('click', '#button_tambah_pegawai_kembali', function() {
+                count_petugas_berkas_kembali = count_petugas_berkas_kembali + 1;
+                var html_code = '<div class="row mt-2" id="row' + count_petugas_berkas_kembali + '">';
+
+                html_code +=
+                    '<div class="col-10"><div class="form-group"><select name="petugas_id[]" class="form-control" required><option value="">Pilih Pegawai</option>@foreach ($petugas as $p)<option value="{{ $p->id }}">{{ $p->nm_petugas }}</option>@endforeach</select></div></div>';
+
+                html_code += '<div class="col-2"><button type="button" data-row="row' +
+                    count_petugas_berkas_kembali +
+                    '" class="btn btn-danger btn-sm remove_petugas_berkas_kembali"><i class="fas fa-minus"></></button></div>';
+
+                html_code += "</div>";
+
+                $('#list_petugas_kembali').append(html_code);
+            });
+
+
+            $(document).on('click', '.remove_petugas_berkas_kembali', function() {
+                var delete_row = $(this).data("row");
+                $('#' + delete_row).remove();
+            });
+
+            $(document).on('submit', '#form_kembali_berkas_petugas', function(event) {
+                event.preventDefault();
+                $('#btn_kembali_berkas_petugas').attr('disabled', true);
+                $('#btn_kembali_berkas_petugas').html(
+                    '<div class="spinner-border text-primary" role="status"><span class="sr-only">Loading...</span></div>'
+                );
+                $.ajax({
+                    url: "{{ route('kembaliBerkasPetugas') }}",
+                    method: 'POST',
+                    data: new FormData(this),
+                    contentType: false,
+                    processData: false,
+                    success: function(data) {
+
+                        if (data) {
+                            $("#btn_kembali_berkas_petugas").removeAttr("disabled");
+                            $('#btn_kembali_berkas_petugas').html(
+                                'Lanjut'); //tombol simpan
+
+                            $('#modal_kembali_berkas_petugas').modal('hide'); //modal hide
+                            $('#modal_kembali_berkas').modal('hide'); //modal hide
+
+
+                            var oTable = $('#table_berkas').dataTable(); //inialisasi datatable
+                            oTable.fnDraw(false); //reset datatable
+
+                            Swal.fire({
+                                toast: true,
+                                position: 'top-end',
+                                showConfirmButton: false,
+                                timer: 3000,
+                                icon: 'success',
+                                title: 'Berhasil melanjutkan berkas'
+                            });
+
+                        } else {
+                            Swal.fire({
+                                toast: true,
+                                position: 'top-end',
+                                showConfirmButton: false,
+                                timer: 3000,
+                                icon: 'error',
+                                title: 'Ada masalah'
+                            });
+                            $('#btn_kembali_berkas_petugas').html('Kembali');
+                            $("#btn_kembali_berkas_petugas").removeAttr("disabled");
+                        }
+
+                    },
+                    error: function(data) { //jika error tampilkan error pada console
+                        console.log('Error:', data);
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            timer: 3000,
+                            icon: 'error',
+                            title: 'Ada masalah'
+                        });
+                        $('#btn_kembali_berkas_petugas').html('Kembali');
+                        $("#btn_kembali_berkas_petugas").removeAttr("disabled");
+                    }
+                });
 
             });
 

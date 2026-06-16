@@ -46,6 +46,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('berkasTutup', [BerkasController::class, 'berkasTutup'])->name('berkasTutup');
     Route::get('getBerkasTutup', [BerkasController::class, 'getBerkasTutup'])->name('getBerkasTutup');
+
+    Route::post('kembaliBerkasPetugas', [BerkasController::class, 'kembaliBerkasPetugas'])->name('kembaliBerkasPetugas');
     //endhome
 
     //laporan

@@ -312,4 +312,59 @@ class BerkasController extends Controller
             ->addIndexColumn()
             ->make(true);
     }
+
+    public function kembaliBerkasPetugas(Request $request)
+    {
+        Berkas::where('id', $request->berkas_id)->update([
+            'proses_id' => $request->proses_id,
+            'user_id' => Auth::id(),
+        ]);
+
+        History::where('berkas_id', $request->berkas_id)->update(['selesai' => 1]);
+
+        $file_name = $request->file_name;
+
+        if ($request->hasFile('file_name')) {
+            $extension = $request->file('file_name')->extension();
+            $file_name = Str::random(5) . date('ymd') . '.' . $extension;
+            $request->file('file_name')->move('file_upload/', $file_name);
+        } else {
+            $extension = NULL;
+            $file_name = NULL;
+        }
+
+
+        $history = History::create([
+            'berkas_id' => $request->berkas_id,
+            'proses_id' => $request->proses_id,
+            'tgl' => $request->tgl,
+            'user_id' => Auth::id(),
+            'file_name' => $file_name,
+            'jenis_file' => $extension,
+            'kembali' => 1
+        ]);
+
+        if (($request->proses_id) == 13) {
+            History::where('berkas_id', $request->berkas_id)->update(['selesai' => 1]);
+        }
+
+        $petugas_id = $request->petugas_id;
+
+        if ($petugas_id) {
+            for ($count = 0; $count < count($petugas_id); $count++) {
+
+                PetugasBerkas::create([
+                    'berkas_id' => $request->berkas_id,
+                    'history_id' => $history->id,
+                    'proses_id' => $request->proses_id,
+                    'petugas_id' => $petugas_id[$count],
+                    'tgl' => $request->tgl,
+                    'user_id' => Auth::id(),
+                    'void' => 0
+                ]);
+            }
+        }
+
+        return true;
+    }
 }
