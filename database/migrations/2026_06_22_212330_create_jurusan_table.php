@@ -13,9 +13,9 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('jenis_hak', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('nm_hak');
+        Schema::create('jurusan', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama_jurusan'); // Contoh: Ilmu Hukum, Teknik Geodesi
             $table->timestamps();
         });
     }
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('jenis_hak');
+        Schema::dropIfExists('jurusan');
     }
 };

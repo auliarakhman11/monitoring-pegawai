@@ -13,9 +13,9 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('kecamatan', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('nm_kecamatan');
+        Schema::create('pendidikan', function (Blueprint $table) {
+            $table->id();
+            $table->string('tingkat'); // Contoh: SLTA, D3, S1, S2
             $table->timestamps();
         });
     }
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('kecamatan');
+        Schema::dropIfExists('pendidikan');
     }
 };

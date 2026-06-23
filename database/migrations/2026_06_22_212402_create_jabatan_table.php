@@ -13,10 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('pelayanan', function (Blueprint $table) {
-            $table->increments('id');
-            $table->unsignedInteger('seksi_id');
-            $table->string('nm_pelayanan');
+        Schema::create('jabatan', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama_jabatan');
+            $table->string('jenis_jabatan'); // Contoh: Struktural, JFU, JFT
+            $table->string('eselon')->nullable(); // Bisa kosong untuk pelaksana/JFT
             $table->timestamps();
         });
     }
@@ -28,6 +29,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('pelayanan');
+        Schema::dropIfExists('jabatan');
     }
 };

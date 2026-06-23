@@ -13,10 +13,10 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('kelurahan', function (Blueprint $table) {
-            $table->increments('id');
-            $table->unsignedTinyInteger('kecamatan_id');
-            $table->string('nm_kelurahan');
+        Schema::create('golongan', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama_golongan'); // Contoh: III/a, III/b
+            $table->string('pangkat');       // Contoh: Penata Muda, Penata Muda Tk. I
             $table->timestamps();
         });
     }
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('kelurahan');
+        Schema::dropIfExists('golongan');
     }
 };

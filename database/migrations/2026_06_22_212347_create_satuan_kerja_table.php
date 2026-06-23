@@ -13,7 +13,12 @@ return new class extends Migration
      */
     public function up()
     {
-        
+        Schema::create('satuan_kerja', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama_satker');
+            $table->enum('zona', ['A', 'B', 'C'])->default('A');
+            $table->timestamps();
+        });
     }
 
     /**
@@ -23,6 +28,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('peminjaman_bt');
+        Schema::dropIfExists('satuan_kerja');
     }
 };
