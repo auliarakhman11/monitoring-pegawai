@@ -77,6 +77,35 @@
                       </ul>
                   </li>
 
+                  <li class="nav-item {{ Request::is(['pegawai', 'konsep-mutasi']) ? 'menu-open' : '' }}">
+                      <a href="#"
+                          class="nav-link {{ Request::is(['pegawai', 'konsep-mutasi']) ? 'active' : '' }}">
+                          <i class="nav-icon fas fa-users"></i>
+                          <p>
+                              Pegawai
+                              <i class="right fas fa-angle-left"></i>
+                          </p>
+                      </a>
+                      <ul class="nav nav-treeview">
+
+                          <li class="nav-item">
+                              <a href="{{ route('pegawai') }}"
+                                  class="nav-link {{ Request::is('pegawai') ? 'active' : '' }}">
+                                  <i class="fas fa-minus nav-icon"></i>
+                                  <p>Pegawai</p>
+                              </a>
+                          </li>
+                          <li class="nav-item">
+                              <a href="/konsep-mutasi"
+                                  class="nav-link {{ Request::is('konsep-mutasi') ? 'active' : '' }}">
+                                  <i class="fas fa-minus nav-icon"></i>
+                                  <p>Simulasi Mutasi</p>
+                              </a>
+                          </li>
+
+                      </ul>
+                  </li>
+
                   {{-- @if (Auth::user()->role_id == 1)
                       <li class="nav-item {{ Request::is(['kecamatan-kelurahan', 'user']) ? 'menu-open' : '' }}">
                           <a href="#"

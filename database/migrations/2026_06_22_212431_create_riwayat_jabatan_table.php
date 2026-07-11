@@ -20,7 +20,11 @@ return new class extends Migration
             $table->foreignId('jabatan_id')->constrained('jabatan')->onDelete('cascade');
             $table->foreignId('satuan_kerja_id')->constrained('satuan_kerja')->onDelete('cascade');
 
-            $table->string('unit_kerja')->nullable(); // Kolom untuk Seksi/Subbagian
+            // HAPUS ATAU KOMENTAR BARIS INI:
+            // $table->string('unit_kerja')->nullable();
+
+            // GANTI MENJADI INI:
+            $table->foreignId('unit_kerja_id')->nullable()->onDelete('set null');
             $table->date('tmt_jabatan');
             $table->date('tmt_satker');
             $table->boolean('is_active')->default(true); // Penanda jabatan saat ini

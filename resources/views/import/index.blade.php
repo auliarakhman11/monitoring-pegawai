@@ -83,6 +83,42 @@
                             </div>
                         </form>
                     </div>
+
+                    <div class="card card-primary card-outline">
+                        <div class="card-header">
+                            <h3 class="card-title"><i class="fas fa-file-excel mr-1"></i> Upload File Jabtaan Lama</h3>
+                        </div>
+                        <form action="{{ route('importRiwayatLama') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <div class="card-body">
+                                <div class="callout callout-info">
+                                    <h5>Panduan Import:</h5>
+                                    <p>Pastikan file yang diunggah berformat <strong>.xlsx</strong> atau
+                                        <strong>.xls</strong> dan struktur kolomnya sudah sesuai dengan format data awal.
+                                        Sistem akan memproses sheet pertama dan mengabaikan baris pertama (Header).
+                                    </p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="file_riwayat">Pilih File Data Jabatan</label>
+                                    <div class="input-group">
+                                        <div class="custom-file">
+                                            <input type="file" class="custom-file-input" id="file_riwayat"
+                                                name="file_riwayat" accept=".xlsx, .xls, .csv" required>
+                                            <label class="custom-file-label" for="file_riwayat">Pilih file...</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-upload mr-1"></i> Proses Import
+                                </button>
+                                <a href="{{ url()->previous() }}" class="btn btn-default float-right">Batal</a>
+                            </div>
+                        </form>
+                    </div>
+
                 </div>
             </div>
         </div>

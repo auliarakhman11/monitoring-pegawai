@@ -25,6 +25,10 @@
     <link rel="stylesheet"
         href="{{ asset('adminlte') }}/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
     <link rel="stylesheet" href="{{ asset('adminlte') }}/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet"
+        href="{{ asset('adminlte') }}/plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+    <link rel="stylesheet"
+        href="{{ asset('adminlte') }}/plugins/datatables-rowreorder/css/rowReorder.bootstrap4.min.css">
 
     <!-- iCheck for checkboxes and radio inputs -->
     <link rel="stylesheet" href="{{ asset('adminlte') }}/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
@@ -42,6 +46,7 @@
 
     <link rel="stylesheet" href="{{ asset('daterangepicker') }}/daterangepicker.css">
     @yield('chart')
+    @yield('css')
 
     <style>
         .ld {
@@ -150,6 +155,11 @@
     <script src="{{ asset('adminlte') }}/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
     <script src="{{ asset('adminlte') }}/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
     <script src="{{ asset('adminlte') }}/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+    <script src="{{ asset('adminlte') }}/plugins/datatables-rowreorder/js/dataTables.rowReorder.min.js"></script>
+    <script src="{{ asset('adminlte') }}/plugins/datatables-rowreorder/js/rowReorder.bootstrap4.min.js"></script>
+
+    <script src="{{ asset('adminlte') }}/plugins/datatables-fixedcolumns/js/dataTables.fixedColumns.min.js"></script>
+    <script src="{{ asset('adminlte') }}/plugins/datatables-fixedcolumns/js/fixedColumns.bootstrap4.min.js"></script>
 
     <script src="{{ asset('adminlte') }}/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
     <script src="{{ asset('adminlte') }}/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
@@ -238,7 +248,7 @@
             });
         });
     </script>
-    @yield('script')
+    @yield('scripts')
     <script>
         $(document).ready(function() {
 

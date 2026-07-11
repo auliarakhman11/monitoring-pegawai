@@ -14,7 +14,7 @@ class RiwayatJabatan extends Model
         'pegawai_id',
         'jabatan_id',
         'satuan_kerja_id',
-        'unit_kerja',
+        'unit_kerja_id',
         'tmt_jabatan',
         'tmt_satker',
         'is_active',
@@ -44,5 +44,10 @@ class RiwayatJabatan extends Model
     public function satuanKerja()
     {
         return $this->belongsTo(SatuanKerja::class, 'satuan_kerja_id');
+    }
+
+    public function unitKerja()
+    {
+        return $this->belongsTo(UnitKerja::class, 'unit_kerja_id');
     }
 }
